@@ -8,7 +8,7 @@ IG_USER_ID = os.environ["IG_USER_ID"]
 ACCESS_TOKEN = os.environ["IG_ACCESS_TOKEN"]
 IMAGE_URL = os.environ["IMAGE_URL"]
 CAPTION = os.environ.get("CAPTION", "")
-API_VERSION = os.environ.get("API_VERSION", "v24.0")
+API_VERSION = os.environ.get("API_VERSION", "v27.0")
 
 BASE_URL = f"https://graph.instagram.com/{API_VERSION}"
 
