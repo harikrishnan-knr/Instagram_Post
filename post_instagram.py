@@ -14,7 +14,7 @@ BASE_URL = f"https://graph.facebook.com/{API_VERSION}"
 response = requests.post(
     f"{BASE_URL}/{IG_USER_ID}/media",
     data={
-        "image_url": /image/post.jpg,
+        "image_url": https://raw.githubusercontent.com/harikrishnan-knr/Instagram_Post/main/image/post.jpg,
         "caption": CAPTION,
         "access_token": ACCESS_TOKEN
     },
