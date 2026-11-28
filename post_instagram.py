@@ -1,40 +1,71 @@
-
 import os
+import sys
+import time
 import requests
+
 
 IG_USER_ID = os.environ["IG_USER_ID"]
 ACCESS_TOKEN = os.environ["IG_ACCESS_TOKEN"]
 IMAGE_URL = os.environ["IMAGE_URL"]
-CAPTION = os.environ.get("CAPTION", "Posted automatically using GitHub Actions!")
+CAPTION = os.environ.get("CAPTION", "")
+API_VERSION = os.environ.get("API_VERSION", "v24.0")
 
-API_VERSION = os.environ["API_VERSION"]
 BASE_URL = f"https://graph.facebook.com/{API_VERSION}"
 
-# Step 1: Create media container
-response = requests.post(
-    f"{BASE_URL}/{IG_USER_ID}/media",
-    data={
-        "image_url": https://raw.githubusercontent.com/harikrishnan-knr/Instagram_Post/main/image/post.jpg,
-        "caption": CAPTION,
-        "access_token": ACCESS_TOKEN
-    },
-    timeout=30
-)
-response.raise_for_status()
 
-creation_id = response.json()["id"]
-print("Media container created:", creation_id)
+def main():
+    print("Creating Instagram media container...")
 
-# Step 2: Publish image
-response = requests.post(
-    f"{BASE_URL}/{IG_USER_ID}/media_publish",
-    data={
-        "creation_id": creation_id,
-        "access_token": ACCESS_TOKEN
-    },
-    timeout=30
-)
-response.raise_for_status()
+    # 1. Create media container
+    response = requests.post(
+        f"{BASE_URL}/{IG_USER_ID}/media",
+        data={
+            "image_url": IMAGE_URL,
+            "caption": CAPTION,
+            "access_token": ACCESS_TOKEN,
+        },
+        timeout=60,
+    )
 
-print("Instagram post published!")
-print("Post ID:", response.json()["id"])
+    print("Container response:", response.text)
+    response.raise_for_status()
+
+    creation_id = response.json()["id"]
+    print(f"Container created: {creation_id}")
+
+    # Give Instagram time to process the image
+    print("Waiting for Instagram to process the image...")
+    time.sleep(10)
+
+    # 2. Publish the container
+    response = requests.post(
+        f"{BASE_URL}/{IG_USER_ID}/media_publish",
+        data={
+            "creation_id": creation_id,
+            "access_token": ACCESS_TOKEN,
+        },
+        timeout=60,
+    )
+
+    print("Publish response:", response.text)
+    response.raise_for_status()
+
+    post_id = response.json()["id"]
+
+    print("================================")
+    print("Instagram post published!")
+    print(f"Post ID: {post_id}")
+    print("================================")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except requests.exceptions.HTTPError as e:
+        print("\nInstagram API error:")
+        print(e)
+        sys.exit(1)
+    except Exception as e:
+        print("\nError:")
+        print(e)
+        sys.exit(1)
