@@ -1,0 +1,34 @@
+
+name: Instagram Auto Post
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    # Every day at 10:00 AM IST (04:30 UTC)
+    - cron: "30 4 * * *"
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Publish Instagram Image
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IMAGE_URL: ${{ secrets.IMAGE_URL }}
+          CAPTION: "Hello Instagram! Posted automatically 🚀"
+          API_VERSION: ${{ secrets.API_VERSION }}
+        run: python post_instagram.py
