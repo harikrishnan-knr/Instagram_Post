@@ -10,7 +10,7 @@ IMAGE_URL = os.environ["IMAGE_URL"]
 CAPTION = os.environ.get("CAPTION", "")
 API_VERSION = os.environ.get("API_VERSION", "v24.0")
 
-BASE_URL = f"https://graph.facebook.com/{API_VERSION}"
+BASE_URL = f"https://graph.instagram.com/{API_VERSION}"
 
 
 def main():
