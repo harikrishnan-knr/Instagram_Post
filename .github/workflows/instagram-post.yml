@@ -1,4 +1,4 @@
-name: Instagram Auto Post
+name: Instagram Post
 
 on:
   workflow_dispatch:
