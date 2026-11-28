@@ -4,9 +4,8 @@ name: Instagram Auto Post
 on:
   workflow_dispatch:
 
-  schedule:
-    # Every day at 10:00 AM IST (04:30 UTC)
-    #- cron: "30 4 * * *"
+ # schedule:
+ #   - cron: '30 4 * * *'
 
 jobs:
   post:
@@ -19,7 +18,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
       - name: Install dependencies
         run: pip install requests
@@ -28,7 +27,7 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IMAGE_URL: ${{ secrets.IMAGE_URL }}
-          CAPTION: "Hello Instagram! Posted automatically 🚀"
+          IMAGE_URL: https://raw.githubusercontent.com/harikrishnan-knr/Instagram_Post/main/images/photo.jpg
+          CAPTION: 'Hello Instagram! Posted automatically 🚀'
           API_VERSION: ${{ secrets.API_VERSION }}
         run: python post_instagram.py
